@@ -1,0 +1,120 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light dark;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  position: relative;
+  min-block-size: 100dvh;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  color: CanvasText;
+  background-color: Canvas;
+}
+
+/* Isolate app content so portaled popups stack above the page. */
+.root {
+  isolation: isolate;
+}
+
+img,
+picture,
+video,
+canvas,
+iframe {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+iframe {
+  border-style: none;
+}
+
+svg {
+  max-inline-size: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  text-align: unset;
+  cursor: pointer;
+  user-select: none;
+  background: none;
+  border: none;
+}
+
+button:disabled,
+button[data-disabled] {
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  background: none;
+  border: none;
+}
+
+textarea {
+  field-sizing: content;
+  min-block-size: 2.5rem;
+  max-block-size: 80dvh;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+:target {
+  scroll-margin-block-start: 2rlh;
+}
+
+:focus-visible {
+  outline-offset: 2px;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+
+:where(p) {
+  text-wrap: pretty;
+}

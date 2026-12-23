@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS reset 2027</title>
+    <link rel="stylesheet" href="./styles/index.css" />
+  </head>
+  <body>
+    <main class="root" id="top">
+      <h1>CSS reset 2027</h1>
+      <p>Taka Shimokobe</p>
+      <p>
+        A reset for 2027. The reset uses baseline features from 2026, including
+        CSS layers, color scheme, wrapping, and modern form and type defaults.
+      </p>
+      <a href="#hash-links">Jump to hash links</a>
+      <h2>Cascade and color</h2>
+      <p>
+        Styles are organized into the following layers: <code>reset</code>,
+        <code>base</code>, <code>theme</code>, and <code>layout</code>. CSS
+        layers allow you to group and organize styles in a way that is easy to
+        override and extend, as the cascade applies styles in the order in which
+        they are loaded. The page follows the system color scheme, so that
+        content stays readable in light or dark modes without needing a separate
+        stylesheet.
+      </p>
+      <p>Some features:</p>
+      <ul>
+        <li>
+          Reset rules stay easy to override as they sit on the base layer.
+        </li>
+        <li>
+          Theme tokens sit on <code>html</code> and apply to the entire
+          document.
+        </li>
+        <li>
+          This demo only adds page layout and control chrome. The reset is
+          designed to be a starting point for a new project, not a complete
+          stylesheet.
+        </li>
+      </ul>
+
+      <h2>Type and wrapping</h2>
+      <p>
+        Headings use <code>text-wrap: balance</code>, so line lengths stay even
+        instead of leaving a short last line under a long first line. Paragraphs
+        use <code>text-wrap: pretty</code>, which keeps a single word from
+        sitting alone on the last line. Long URLs and tokens wrap with
+        <code>overflow-wrap: break-word</code>, so they stay inside the column
+        instead of widening the page.
+      </p>
+      <p>
+        Long token:
+        https://example.com/very/long/path/that/should/wrap/instead/of/overflowing/the/layout/because/overflow-wrap/is/set
+      </p>
+
+      <h2>Forms</h2>
+      <p>
+        Inputs, buttons, textareas, and selects use
+        <code>font: inherit</code> and <code>color: inherit</code>, so they
+        match the surrounding type. The notes field uses
+        <code>field-sizing: content</code>: it starts at <code>2.5rem</code> and
+        grows with the text, up to <code>80dvh</code>. A disabled button keeps
+        <code>cursor: not-allowed</code>.
+      </p>
+      <form>
+        <p>
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="1">
+A textarea that grows with its content.</textarea
+          >
+        </p>
+        <p>
+          <button type="button">Action</button>
+          <button type="button" disabled>Disabled</button>
+        </p>
+      </form>
+
+      <h2>Hidden content</h2>
+      <p>
+        A plain <code>hidden</code> paragraph is gone from the layout. The next
+        paragraph uses <code>hidden="until-found"</code>: it stays out of view
+        until find-in-page matches it.
+      </p>
+      <p hidden>This hidden paragraph should not appear.</p>
+      <p hidden="until-found">
+        Reset specimen: until-found content is findable.
+      </p>
+
+      <h2 id="hash-links">Hash links</h2>
+      <p>
+        The jump link at the top should land here with space above this heading.
+        The reset sets <code>scroll-margin-block-start</code> on
+        <code>:target</code>, so the heading is not flush against the top of the
+        viewport.
+      </p>
+      <p>
+        Use the jump link again after scrolling away, or open
+        <a href="#hash-links">this same hash</a> to repeat the landing.
+      </p>
+      <p>
+        The same offset applies to any element that becomes
+        <code>:target</code>, not only this heading. Deep links into a long
+        article, a settings section, or a footnote should keep the destination
+        readable instead of pinning it to the viewport edge.
+      </p>
+
+      <h2>What this page checks</h2>
+      <ul>
+        <li>
+          The jump link scrolls, and this heading is not flush with the top.
+        </li>
+        <li>The long URL wraps inside the column.</li>
+        <li>The notes field grows as you add lines.</li>
+        <li>The disabled button does not look clickable.</li>
+        <li>Find-in-page can reveal the until-found sentence.</li>
+        <li>Keyboard focus stays visible on the link, field, and buttons.</li>
+      </ul>
+      <p>
+        Reload with <code>#hash-links</code> in the URL to confirm the same
+        landing gap on first paint. Then use Back to top and jump again.
+      </p>
+      <p>
+        Focus the notes field and add a few lines. The box should grow with the
+        text. Tab from the jump link through the field and buttons: each stop
+        should show a focus ring.
+      </p>
+      <p>
+        Switch the system between light and dark appearance. Background, text,
+        borders, and links should stay paired. The long URL above should still
+        wrap instead of widening the page.
+      </p>
+      <p>
+        When those checks pass, the reset is doing its job: the document stays
+        readable, controls remain usable, and in-page links land with room to
+        read the destination.
+      </p>
+      <p><a href="#top">Back to top</a></p>
+    </main>
+  </body>
+</html>

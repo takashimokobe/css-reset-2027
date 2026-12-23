@@ -1,0 +1,178 @@
+@layer reset, base, theme, layout;
+
+@import "./reset.css" layer(reset);
+@import "./colors.css" layer(base);
+@import "./brand.css" layer(base);
+@import "./theme.css" layer(theme);
+
+@layer layout {
+  html {
+    scrollbar-gutter: stable both-edges;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    max-inline-size: calc(65ch + 2.5rem);
+    min-block-size: 100dvh;
+    margin-inline: auto;
+    padding-block: 2.5rem 3.5rem;
+    padding-inline: 1.25rem;
+    padding-inline-start: max(1.25rem, env(safe-area-inset-inline-start, 0px));
+    padding-inline-end: max(1.25rem, env(safe-area-inset-inline-end, 0px));
+
+    > * + * {
+      margin-block-start: var(--space);
+    }
+
+    > [hidden] {
+      margin-block: 0;
+    }
+
+    :where(h1) {
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    :where(h2) {
+      margin-block-start: var(--space-lg);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    :where(ul) {
+      padding-inline-start: 1.25rem;
+    }
+
+    :where(li + li) {
+      margin-block-start: 0.35rem;
+    }
+
+    :where(code) {
+      font-size: 0.9em;
+    }
+
+    :where(h1 + p) {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    :where(h1 + p + p) {
+      margin-block-start: var(--space-lg);
+    }
+
+    :where(a) {
+      color: var(--link);
+      text-decoration-line: underline;
+      text-decoration-thickness: from-font;
+      text-decoration-color: color-mix(in oklch, currentColor 78%, transparent);
+      text-decoration-skip-ink: auto;
+      text-underline-offset: 0.18em;
+      text-underline-position: from-font;
+
+      &:visited {
+        color: var(
+          --link-visited,
+          light-dark(var(--blue-800), var(--blue-300))
+        );
+      }
+
+      &:hover {
+        color: var(--link-hover, light-dark(var(--blue-700), var(--blue-300)));
+        text-decoration-color: currentColor;
+      }
+
+      &:active {
+        color: var(--link-hover, light-dark(var(--blue-700), var(--blue-300)));
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where(a) {
+        transition:
+          color 160ms ease,
+          text-decoration-color 160ms ease;
+      }
+    }
+
+    :where(form) {
+      display: grid;
+      align-content: start;
+      gap: var(--space);
+    }
+
+    :where(form p:has(textarea)) {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    :where(form p:has(button)) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    :where(label) {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    :where(textarea) {
+      inline-size: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      color: var(--fg);
+      resize: none;
+    }
+
+    :where(button) {
+      min-block-size: 2.5rem;
+      padding-block: 0.5rem;
+      padding-inline: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    @media (hover: hover) {
+      :where(button:hover:not(:disabled)) {
+        background-color: color-mix(in oklch, var(--surface), var(--fg) 6%);
+        border-color: color-mix(in oklch, var(--border), var(--fg) 18%);
+      }
+    }
+
+    :where(button:active:not(:disabled)) {
+      background-color: color-mix(in oklch, var(--surface), var(--fg) 10%);
+      border-color: color-mix(in oklch, var(--border), var(--fg) 24%);
+    }
+
+    :where(button:disabled) {
+      color: var(--muted);
+      background-color: color-mix(in oklch, var(--surface), var(--bg) 45%);
+      border-color: color-mix(in oklch, var(--border), var(--bg) 40%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where(button) {
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease,
+          color 160ms ease;
+      }
+    }
+  }
+}

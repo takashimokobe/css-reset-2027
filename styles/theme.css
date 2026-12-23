@@ -1,0 +1,24 @@
+.light {
+  --color-scheme: light;
+}
+
+.dark {
+  --color-scheme: dark;
+}
+
+:where(html) {
+  color-scheme: var(--color-scheme, light dark);
+
+  --bg: light-dark(var(--white), var(--base-975));
+  --muted: light-dark(var(--base-600), var(--base-400));
+  --surface: light-dark(var(--base-25), var(--base-900));
+  --fg: light-dark(var(--base-800), var(--base-200));
+  --border: light-dark(var(--base-200), var(--base-800));
+  --link: light-dark(var(--blue-600), var(--blue-400));
+  --link-hover: light-dark(var(--blue-700), var(--blue-300));
+  --link-visited: light-dark(var(--blue-800), var(--blue-300));
+
+  --space: 1rem;
+  --space-lg: 2rem;
+  --radius: 0.5rem;
+}
