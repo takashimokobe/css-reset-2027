@@ -27,8 +27,8 @@ body {
   min-block-size: 100dvh;
   line-height: 1.5;
   overflow-wrap: break-word;
-  color: CanvasText;
   background-color: Canvas;
+  color: CanvasText;
 }
 
 /* Isolate app content so portaled popups stack above the page. */
